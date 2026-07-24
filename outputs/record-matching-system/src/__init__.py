@@ -1,1 +1,0 @@
-"""Record matching application package."""
