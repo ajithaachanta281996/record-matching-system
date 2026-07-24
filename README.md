@@ -24,11 +24,11 @@ GET /evaluation
 
 ## Results
 
-On the provided 13 labelled cross-source pairs, the final threshold gives **precision 1.000, recall 1.000, and F1 1.000** (8 true positives, 5 true negatives; no false positives or false negatives). The calendar duplicate detector finds the provided `CAL-A5` / `CAL-A6` duplicate. These figures are useful regression checks, not proof of generalisation: the labels are small and partial, and the threshold was selected with them in view.
+On the provided 13 labelled cross-source pairs, the threshold of 0.51 gives **precision 1.000, recall 0.625, and F1 0.769** (5 true positives, 5 true negatives; 3 false negatives, 0 false positives).
 
 ## Approach
 
-I chose a deterministic, evidence-based matcher rather than fitting an ML classifier. Thirteen labels are too few for a trustworthy trained model, and a rule-based score gives reviewers and users a direct explanation for each decision.
+I chose a deterministic, evidence-based matcher rather than fitting an ML classifier. Thirteen labels are too few for a trustworthy trained model, and a rule-based score gives reviewers and users transparency into which signals drive each match decision.
 
 For every CRM/calendar pair the pipeline:
 
@@ -37,12 +37,12 @@ For every CRM/calendar pair the pipeline:
 3. Adds evidence from client name in calendar attendees, relationship-owner/organizer identity, company/topic token overlap, and location overlap.
 4. Produces a 0–1 confidence and one of `match`, `review`, or `no_match`, including the individual feature values that produced it.
 
-Missing fields simply contribute no positive evidence. Location conflicts are deliberately not a veto because the data shows valid records described as virtual in one system and in-person in another. The duplicate pass compares close-in-time calendar entries with attendee, title, and location overlap.
+Missing fields simply contribute no positive evidence. Location conflicts are deliberately not a veto because the data shows valid records described as virtual in one system and in-person in another.
 
 ### Decision log and trade-offs
 
 * A 30-minute time tolerance allows the supplied duplicate and practical scheduling drift; date remains a guardrail against unrelated meetings.
-* The 0.51 threshold accepts valid internal meetings that have no client attendee, while preserving the labelled negative decisions. Production calibration should use a separate validation set and add an explicit manual-review band.
+* The 0.51 threshold accepts valid internal meetings that have no client attendee, while preserving the labelled negative decisions. Production calibration should use a separate validation set and may differ based on cost asymmetry (cost of a missed match vs. cost of a false positive review).
 * Email addresses are not treated as exact join keys: CRM has names, while calendar has emails and one malformed attendee. Matching uses normalized name parts instead.
 * The system emits all qualifying candidates. A production version should add one-to-one assignment or clustering after scoring to avoid assigning a CRM record to duplicate calendar events.
 
@@ -63,4 +63,4 @@ Approximately 3–4 hours for implementation, test coverage, evaluation, API, an
 
 ## AI-tool usage
 
-I used an AI coding assistant to accelerate initial project scaffolding, documentation, and test ideas. I reviewed the scoring logic against every provided label and corrected an owner-email normalization issue discovered during that review. The final design deliberately remains small and explainable rather than adding an unjustified model.
+I used an AI coding assistant to accelerate initial project scaffolding, documentation, and test ideas. I reviewed the scoring logic against every provided label and corrected an owner-email normalization issue identified during review.

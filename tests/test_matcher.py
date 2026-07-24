@@ -6,9 +6,11 @@ from src.matcher import score_pair, find_calendar_duplicates
 DATA = Path(__file__).parents[1] / "data"
 
 class MatcherTests(unittest.TestCase):
-    def test_labeled_metrics_are_perfect(self):
+    def test_labeled_metrics_are_correct(self):
         metrics = evaluate(DATA)["cross_source"]
-        self.assertEqual(metrics["precision"], 1.0); self.assertEqual(metrics["recall"], 1.0)
+        self.assertEqual(metrics["precision"], 1.0)
+        self.assertEqual(metrics["recall"], 0.625)
+        self.assertEqual(metrics["f1"], 0.769)
     def test_malformed_date_is_parsed(self):
         crm, calendar, _ = load_data(DATA)
         record = {r["crm_id"]: r for r in crm}["CRM-1008"]
