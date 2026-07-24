@@ -1,0 +1,294 @@
+{
+  "matches": [
+    {
+      "crm_id": "CRM-1001",
+      "calendar_id": "CAL-A1",
+      "is_match": true,
+      "confidence": 0.681,
+      "decision": "review",
+      "evidence": {
+        "same_day": true,
+        "minutes_apart": 0.0,
+        "client_attendee_match": true,
+        "owner_organizer_match": false,
+        "company_similarity": 0.222,
+        "topic_similarity": 0.2,
+        "location_similarity": 0.75
+      }
+    },
+    {
+      "crm_id": "CRM-1002",
+      "calendar_id": "CAL-A2",
+      "is_match": true,
+      "confidence": 0.664,
+      "decision": "review",
+      "evidence": {
+        "same_day": true,
+        "minutes_apart": 0.0,
+        "client_attendee_match": true,
+        "owner_organizer_match": false,
+        "company_similarity": 0.333,
+        "topic_similarity": 0.154,
+        "location_similarity": 0.0
+      }
+    },
+    {
+      "crm_id": "CRM-1005",
+      "calendar_id": "CAL-A5",
+      "is_match": true,
+      "confidence": 0.697,
+      "decision": "review",
+      "evidence": {
+        "same_day": true,
+        "minutes_apart": 0.0,
+        "client_attendee_match": true,
+        "owner_organizer_match": false,
+        "company_similarity": 0.333,
+        "topic_similarity": 0.3,
+        "location_similarity": 0.5
+      }
+    },
+    {
+      "crm_id": "CRM-1005",
+      "calendar_id": "CAL-A6",
+      "is_match": true,
+      "confidence": 0.686,
+      "decision": "review",
+      "evidence": {
+        "same_day": true,
+        "minutes_apart": 30.0,
+        "client_attendee_match": true,
+        "owner_organizer_match": false,
+        "company_similarity": 0.222,
+        "topic_similarity": 0.143,
+        "location_similarity": 1.0
+      }
+    },
+    {
+      "crm_id": "CRM-1008",
+      "calendar_id": "CAL-A9",
+      "is_match": true,
+      "confidence": 0.696,
+      "decision": "review",
+      "evidence": {
+        "same_day": true,
+        "minutes_apart": 0.0,
+        "client_attendee_match": true,
+        "owner_organizer_match": false,
+        "company_similarity": 0.2,
+        "topic_similarity": 0.286,
+        "location_similarity": 1.0
+      }
+    },
+    {
+      "crm_id": "CRM-1011",
+      "calendar_id": "CAL-A12",
+      "is_match": true,
+      "confidence": 0.671,
+      "decision": "review",
+      "evidence": {
+        "same_day": true,
+        "minutes_apart": 0.0,
+        "client_attendee_match": true,
+        "owner_organizer_match": false,
+        "company_similarity": 0.167,
+        "topic_similarity": 0.294,
+        "location_similarity": 0.5
+      }
+    },
+    {
+      "crm_id": "CRM-1012",
+      "calendar_id": "CAL-A13",
+      "is_match": true,
+      "confidence": 0.666,
+      "decision": "review",
+      "evidence": {
+        "same_day": true,
+        "minutes_apart": 0.0,
+        "client_attendee_match": true,
+        "owner_organizer_match": false,
+        "company_similarity": 0.167,
+        "topic_similarity": 0.368,
+        "location_similarity": 0.2
+      }
+    },
+    {
+      "crm_id": "CRM-1014",
+      "calendar_id": "CAL-A15",
+      "is_match": true,
+      "confidence": 0.641,
+      "decision": "review",
+      "evidence": {
+        "same_day": true,
+        "minutes_apart": 0.0,
+        "client_attendee_match": true,
+        "owner_organizer_match": false,
+        "company_similarity": 0.143,
+        "topic_similarity": 0.214,
+        "location_similarity": 0.0
+      }
+    },
+    {
+      "crm_id": "CRM-1015",
+      "calendar_id": "CAL-A16",
+      "is_match": true,
+      "confidence": 0.675,
+      "decision": "review",
+      "evidence": {
+        "same_day": true,
+        "minutes_apart": 0.0,
+        "client_attendee_match": true,
+        "owner_organizer_match": false,
+        "company_similarity": 0.167,
+        "topic_similarity": 0.261,
+        "location_similarity": 0.667
+      }
+    },
+    {
+      "crm_id": "CRM-1018",
+      "calendar_id": "CAL-A21",
+      "is_match": true,
+      "confidence": 0.645,
+      "decision": "review",
+      "evidence": {
+        "same_day": true,
+        "minutes_apart": 0.0,
+        "client_attendee_match": true,
+        "owner_organizer_match": false,
+        "company_similarity": 0.1,
+        "topic_similarity": 0.333,
+        "location_similarity": 0.0
+      }
+    }
+  ],
+  "calendar_duplicates": [
+    {
+      "record_a": "CAL-A5",
+      "record_b": "CAL-A6",
+      "duplicate": true,
+      "confidence": 0.57
+    }
+  ],
+  "evaluation": {
+    "cross_source": {
+      "labeled_pairs": 13,
+      "true_positive": 5,
+      "false_positive": 0,
+      "false_negative": 3,
+      "true_negative": 5,
+      "precision": 1.0,
+      "recall": 0.625,
+      "f1": 0.769,
+      "details": [
+        {
+          "crm_id": "CRM-1001",
+          "calendar_id": "CAL-A1",
+          "actual": true,
+          "predicted": true,
+          "confidence": 0.681
+        },
+        {
+          "crm_id": "CRM-1002",
+          "calendar_id": "CAL-A2",
+          "actual": true,
+          "predicted": true,
+          "confidence": 0.664
+        },
+        {
+          "crm_id": "CRM-1006",
+          "calendar_id": "CAL-A7",
+          "actual": true,
+          "predicted": false,
+          "confidence": 0.398
+        },
+        {
+          "crm_id": "CRM-1008",
+          "calendar_id": "CAL-A9",
+          "actual": true,
+          "predicted": true,
+          "confidence": 0.696
+        },
+        {
+          "crm_id": "CRM-1011",
+          "calendar_id": "CAL-A12",
+          "actual": true,
+          "predicted": true,
+          "confidence": 0.671
+        },
+        {
+          "crm_id": "CRM-1014",
+          "calendar_id": "CAL-A15",
+          "actual": true,
+          "predicted": true,
+          "confidence": 0.641
+        },
+        {
+          "crm_id": "CRM-1016",
+          "calendar_id": "CAL-A17",
+          "actual": true,
+          "predicted": false,
+          "confidence": 0.504
+        },
+        {
+          "crm_id": "CRM-1017",
+          "calendar_id": "CAL-A20",
+          "actual": true,
+          "predicted": false,
+          "confidence": 0.445
+        },
+        {
+          "crm_id": "CRM-1001",
+          "calendar_id": "CAL-A8",
+          "actual": false,
+          "predicted": false,
+          "confidence": 0.293
+        },
+        {
+          "crm_id": "CRM-1004",
+          "calendar_id": "CAL-A21",
+          "actual": false,
+          "predicted": false,
+          "confidence": 0.281
+        },
+        {
+          "crm_id": "CRM-1008",
+          "calendar_id": "CAL-A16",
+          "actual": false,
+          "predicted": false,
+          "confidence": 0.285
+        },
+        {
+          "crm_id": "CRM-1006",
+          "calendar_id": "CAL-A3",
+          "actual": false,
+          "predicted": false,
+          "confidence": 0.026
+        },
+        {
+          "crm_id": "CRM-1009",
+          "calendar_id": "CAL-A19",
+          "actual": false,
+          "predicted": false,
+          "confidence": 0.019
+        }
+      ]
+    },
+    "calendar_duplicates": {
+      "expected": [
+        [
+          "CAL-A5",
+          "CAL-A6"
+        ]
+      ],
+      "predicted": [
+        {
+          "record_a": "CAL-A5",
+          "record_b": "CAL-A6",
+          "duplicate": true,
+          "confidence": 0.57
+        }
+      ],
+      "recall_on_labeled": 1.0
+    }
+  }
+}
